@@ -1,0 +1,2 @@
+index=sysmon sourcetype="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 (Image="*\\Users\\*\\AppData\\*") NOT (Image IN ("*\\opera_autoupdate.exe", "*\\Discord.exe", "*\\Zoom.exe"))
+| table _time, Computer, User, Image, CommandLine, ParentImage
