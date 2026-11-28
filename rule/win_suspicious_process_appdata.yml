@@ -1,0 +1,26 @@
+title: Suspicious Process Execution from AppData
+id: 9b4d7c1e-3a8f-4c2b-8e1d-5566778899aa
+status: experimental
+description: Detects processes executing from user AppData directories, excluding common applications.
+author: SOC Lab
+date: 2026/11/29
+tags:
+    - attack.execution
+    - attack.t1204
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|contains:
+            - '\Users\'
+            - '\AppData\'
+    filter_known_apps:
+        Image|endswith:
+            - '\opera_autoupdate.exe'
+            - '\Discord.exe'
+            - '\Zoom.exe'
+    condition: selection and not filter_known_apps
+falsepositives:
+    - Legitimate user applications or updaters running from AppData.
+level: low
